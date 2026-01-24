@@ -25,8 +25,8 @@ Download the project to your local machine using one of the following methods:
 
 **Via Command Line:**
 ```bash
-git clone #TODO: UPDATE
-cd HTMS_Amber
+git clone [https://github.com/COMB-Lab/High-Throughput-MMPBSA-Mutational-Scanning.git](https://github.com/COMB-Lab/High-Throughput-MMPBSA-Mutational-Scanning.git)
+cd High-Throughput-MMPBSA-Mutational-Scanning
 ```
 
 ### 3. Create and activate the conda env

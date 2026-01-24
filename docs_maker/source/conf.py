@@ -65,7 +65,7 @@ html_theme_options = {
     "icon_links": [
         {
             "name": "GitHub",
-            "url": "https://github.com/fergplace/HTMS_Amber",
+            "url": "https://comb-lab.github.io/High-Throughput-MMPBSA-Mutational-Scanning/",
             "icon": "fa-brands fa-square-github",
             "type": "fontawesome",
         }
