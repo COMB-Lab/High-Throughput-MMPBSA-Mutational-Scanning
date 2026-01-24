@@ -46,7 +46,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Methods: Binding Free Energy Calculation" href="Method_Overview.html" />
-    <link rel="prev" title="HTMS_Amber: High-Throughput Mutational Scanning Pipeline with mmpbsa.py" href="how_to_install.html" />
+    <link rel="prev" title="HTMS_Amber: Alanine &amp; Non-Alanine Scanning Pipeline" href="how_to_install.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -285,8 +285,7 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">User Guides</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="how_to_install.html">HTMS_Amber: High-Throughput Mutational Scanning Pipeline with mmpbsa.py</a></li>
-
+<li class="toctree-l1"><a class="reference internal" href="how_to_install.html">HTMS_Amber: Alanine &amp; Non-Alanine Scanning Pipeline</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Alanine Scanning</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="Method_Overview.html">Methods: Binding Free Energy Calculation</a></li>
@@ -362,23 +361,20 @@
 <section id="with-mcdrd-files">
 <h2>With *mcdrd files<a class="headerlink" href="#with-mcdrd-files" title="Link to this heading">#</a></h2>
 <p>To run the Alanine Scanning pipeline edit the tmp_input_file.txt according your desired specifications. In this example we will be looking at 3 mutations: T:470:A E:471:A I:472:A</p>
-<p>For the purposes of demonstrating the workflow we are calling htms_pipeline.py from the example direcotry. Moreover, we are making use of the –just_build option to not actully run our mmpbsa.py calls. This is done to showcase the standard output format.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>HTMS_Amber<span class="se">\e</span>xamples$<span class="w"> </span>python<span class="w"> </span>..<span class="se">\H</span>TMS_Amber<span class="se">\h</span>tms_pipeline.py<span class="w"> </span>--input_file<span class="w"> </span>.<span class="se">\t</span>mp_input_file.txt<span class="w"> </span>--just_build<span class="w"> </span>--test
-</pre></div>
-</div>
+<p>For the purposes of demonstrating the workflow we are calling htms_pipeline.py from the example direcotry. Moreover, we are making use of the –just_build option to not actully run our <a class="reference external" href="http://mmpbsa.py">mmpbsa.py</a> calls. This is done to showcase the standard output format.</p>
+<p><code class="docutils literal notranslate"><span class="pre">HTMS_Amber\examples$</span> <span class="pre">python</span> <span class="pre">..\HTMS_Amber\htms_pipeline.py</span> <span class="pre">--input_file</span> <span class="pre">.\tmp_input_file.txt</span> <span class="pre">--just_build</span> <span class="pre">--test</span></code></p>
 <p>Simply call the script as below to delpoy the pipeline properly:</p>
 <p><code class="docutils literal notranslate"><span class="pre">HTMS_Amber\examples$</span> <span class="pre">python</span> <span class="pre">..\HTMS_Amber\htms_pipeline.py</span> <span class="pre">--input_file</span> <span class="pre">.\tmp_input_file.txt</span></code></p>
 <p>We note <code class="docutils literal notranslate"><span class="pre">mmpbsa.in</span></code> in placed within the directory the pipeline is deployed from and shared amoung all runs.</p>
+<div id="non-ala-ref"></div>
 </section>
 </section>
 <section class="tex2jax_ignore mathjax_ignore" id="non-alanine-mutations">
-<span id="id1"></span><h1>Non-Alanine Mutations<a class="headerlink" href="#non-alanine-mutations" title="Link to this heading">#</a></h1>
+<h1>Non-Alanine Mutations<a class="headerlink" href="#non-alanine-mutations" title="Link to this heading">#</a></h1>
 <p><img alt="png" src="_images/MMPBSA_Non-Ala_flow_v_1.drawio.png" /></p>
 <p>In order to handle non-Alanine mutations we opt to incorporate a call to MODELLER for mutated pdb file generation.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>HTMS_Amber<span class="se">\e</span>xamples$<span class="w"> </span>python<span class="w"> </span>..<span class="se">\H</span>TMS_Amber<span class="se">\h</span>tms_pipeline.py<span class="w"> </span>--input_file<span class="w"> </span>.<span class="se">\n</span>on_ala_tmp_input_file.txt<span class="w"> </span>--just_build<span class="w"> </span>--test<span class="w"> </span>--non_ala
-</pre></div>
-</div>
-<p>We note the current implementation of the non_alanine scanning pipeline will require the user to first run production runs, then mmpbsa. Given this we opt to dispatch these separetley so we can make use of GPU production, and then scale back to minimal cpu and memory requirements for the mmpbsa.py portion</p>
+<p><code class="docutils literal notranslate"><span class="pre">HTMS_Amber\examples$</span> <span class="pre">python</span> <span class="pre">..\HTMS_Amber\htms_pipeline.py</span> <span class="pre">--input_file</span> <span class="pre">.\non_ala_tmp_input_file.txt</span> <span class="pre">--just_build</span> <span class="pre">--test</span> <span class="pre">--non_ala</span></code></p>
+<p>We note the current implementation of the non_alanine scanning pipeline will require the user to first run production runs, then mmpbsa. Given this we opt to dispatch these separetley so we can make use of GPU production, and then scale back to minimal cpu and memory requirements for the <a class="reference external" href="http://mmpbsa.py">mmpbsa.py</a> portion</p>
 <p>Sample output files from this call are present in the exmaples folder under _E417N, _E484K_N501Y</p>
 </section>
 
@@ -398,7 +394,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">HTMS_Amber: High-Throughput Mutational Scanning Pipeline with mmpbsa.py</p>
+        <p class="prev-next-title">HTMS_Amber: Alanine &amp; Non-Alanine Scanning Pipeline</p>
       </div>
     </a>
     <a class="right-next"

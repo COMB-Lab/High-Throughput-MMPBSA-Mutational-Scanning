@@ -47,7 +47,10 @@ master_doc = 'index'
 myst_enable_extensions = [
     "amsmath",
     "dollarmath",
+    "colon_fence",
+    "linkify",
 ]
+myst_heading_anchors = 3
 mathjax3_config = {
     "tex": {
         "inlineMath": [["\\(", "\\)"], ["$", "$"]],

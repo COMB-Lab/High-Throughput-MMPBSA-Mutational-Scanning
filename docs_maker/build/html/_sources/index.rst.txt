@@ -11,7 +11,9 @@
 HTMS in Amber documentation
 ===========================
 
-.. mdinclude:: landing_page.md
+.. .. mdinclude:: landing_page.md
+.. ..    :parser: myst_parser.sphinx_
+.. .. include:: landing_page.md
 
 .. toctree::
    :maxdepth: 2

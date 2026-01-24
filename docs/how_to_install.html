@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>HTMS_Amber: High-Throughput Mutational Scanning Pipeline with mmpbsa.py &#8212; HTMS in Amber 0.1.2 documentation</title>
+    <title>HTMS_Amber: Alanine &amp; Non-Alanine Scanning Pipeline &#8212; HTMS in Amber 0.1.2 documentation</title>
   
   
   
@@ -287,8 +287,7 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">User Guides</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">HTMS_Amber: High-Throughput Mutational Scanning Pipeline with mmpbsa.py</a></li>
-
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">HTMS_Amber: Alanine &amp; Non-Alanine Scanning Pipeline</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how_to_run.html">Alanine Scanning</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="Method_Overview.html">Methods: Binding Free Energy Calculation</a></li>
@@ -336,7 +335,7 @@
     
     <li class="breadcrumb-item"><a href="getting_started.html" class="nav-link">Getting Started HTMS</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">HTMS_Amber: High-Throughput Mutational Scanning Pipeline with mmpbsa.py</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">HTMS_Amber: Alanine &amp; Non-Alanine Scanning Pipeline</span></li>
   </ul>
 </nav>
 </div>
@@ -353,32 +352,28 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="htms-amber-high-throughput-mutational-scanning-pipeline-with-mmpbsa-py">
-<h1>HTMS_Amber: High-Throughput Mutational Scanning Pipeline with mmpbsa.py<a class="headerlink" href="#htms-amber-high-throughput-mutational-scanning-pipeline-with-mmpbsa-py" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="htms-amber-alanine-non-alanine-scanning-pipeline">
+<h1>HTMS_Amber: Alanine &amp; Non-Alanine Scanning Pipeline<a class="headerlink" href="#htms-amber-alanine-non-alanine-scanning-pipeline" title="Link to this heading">#</a></h1>
 <hr class="docutils" />
 <section id="summary">
 <h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
-<p>This package aims to improve upon the base Alanine scanning method within <a class="reference external" href="https://ambermd.org/">Amber</a> by offering a rapid and easily accessible computational tool for calculating changes in Binding Free Energy (<span class="math notranslate nohighlight">\(\Delta\Delta G_{bind}\)</span>) via mmpbsa.py for in silico mutations.</p>
-<p>The package supports all amino acid mutations, including single-point and multi-point mutations. Furthermore, a case study involving SARS-CoV-2 variants and the human ACE2 receptor is provided in the examples section.</p>
+<p>This package aims to improve upon the base Alanine scanning method within <a class="reference external" href="https://ambermd.org/">Amber</a> by offering a rapid and easily accessible computational tool for calculating changes in Binding Free Energy (<span class="math notranslate nohighlight">\(\Delta\Delta G_{bind}\)</span>) for in silico mutations.</p>
+<p>For more details on running simulations, see the Usage Section below.</p>
 </section>
-<section id="for-more-details-on-running-simulations-see-the-usage-section-below">
-<h2>For more details on running simulations, see the Usage Section below.<a class="headerlink" href="#for-more-details-on-running-simulations-see-the-usage-section-below" title="Link to this heading">#</a></h2>
-</section>
-</section>
-<section class="tex2jax_ignore mathjax_ignore" id="installation">
-<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
+<hr class="docutils" />
 <section id="prerequisites">
-<h2>1. Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
+<h3>1. Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h3>
 <p>You will need:</p>
 <ul class="simple">
 <li><p><strong>Conda</strong> or <strong>Mamba</strong>: If you do not have it, see <a class="reference external" href="https://github.com/conda-forge/miniforge">Miniforge</a>.</p></li>
 <li><p><a class="reference external" href="https://ambermd.org/"><strong>AMBER</strong></a>: Required for Alanine Scanning and MMPBSA calculations.</p></li>
-<li><p><a class="reference external" href="https://salilab.org/modeller/"><strong>MODELLER</strong></a>: Required for multiple point mutations and specific single point mutations (see <a class="reference internal" href="how_to_run.html#non-alanine-mutations"><span class="std std-ref">Non-Alanine Mutations</span></a>)</p></li>
+<li><p><a class="reference external" href="https://salilab.org/modeller/"><strong>MODELLER</strong></a>: Required for multiple point mutations and specific single point mutations (see <a class="reference internal" href="how_to_run.html#non-alanine-mutations"><span class="std std-ref">Mutation Details</span></a>).</p></li>
 </ul>
-<!-- (see [Mutation Details](#-non-alanine-mutations)).  -->
 </section>
 <section id="clone-the-repository">
-<h2>2. Clone the Repository<a class="headerlink" href="#clone-the-repository" title="Link to this heading">#</a></h2>
+<h3>2. Clone the Repository<a class="headerlink" href="#clone-the-repository" title="Link to this heading">#</a></h3>
 <p>Download the project to your local machine using one of the following methods:</p>
 <p><strong>Via GitHub Desktop:</strong></p>
 <ol class="arabic simple">
@@ -386,27 +381,28 @@
 <li><p>Select <strong>Open with GitHub Desktop</strong>.</p></li>
 </ol>
 <p><strong>Via Command Line:</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span><span class="o">[</span>https://github.com/COMB-Lab/High-Throughput-MMPBSA-Mutational-Scanning.git<span class="o">](</span>https://github.com/COMB-Lab/High-Throughput-MMPBSA-Mutational-Scanning.git<span class="o">)</span>
-<span class="nb">cd</span><span class="w"> </span>High-Throughput-MMPBSA-Mutational-Scanning
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/COMB-Lab/High-Throughput-MMPBSA-Mutational-Scanning.git<span class="w"> </span>htms
+<span class="nb">cd</span><span class="w"> </span>htms
 </pre></div>
 </div>
 </section>
 <section id="create-and-activate-the-conda-env">
-<h2>3. Create and activate the conda env<a class="headerlink" href="#create-and-activate-the-conda-env" title="Link to this heading">#</a></h2>
+<h3>3. Create and activate the conda env<a class="headerlink" href="#create-and-activate-the-conda-env" title="Link to this heading">#</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>htms_conda_env.yml
 conda<span class="w"> </span>activate<span class="w"> </span>amber_muts
 </pre></div>
 </div>
 </section>
 <section id="notes-on-modeller-installation">
-<h2>Notes on <strong>MODELLER</strong> installation<a class="headerlink" href="#notes-on-modeller-installation" title="Link to this heading">#</a></h2>
-<p>To make full use of the pipline a reistered MODELLER install is required see <a class="reference external" href="https://salilab.org/modeller/registration.html">modeller registration</a></p>
+<h3>Notes on <strong>MODELLER</strong> installation<a class="headerlink" href="#notes-on-modeller-installation" title="Link to this heading">#</a></h3>
+<p>To make full use of the pipline a reistered MODELLER install is required see <a class="reference external" href="https://salilab.org/modeller/registration.html">https://salilab.org/modeller/registration.html</a></p>
 <section id="resource-optimization">
-<h3>Resource Optimization<a class="headerlink" href="#resource-optimization" title="Link to this heading">#</a></h3>
+<h4>Resource Optimization<a class="headerlink" href="#resource-optimization" title="Link to this heading">#</a></h4>
 <ol class="arabic simple">
 <li><p>Use GPU resources for the production MD runs.</p></li>
-<li><p>Scale back to minimal CPU and memory for the MMPBSA.py analysis portion.</p></li>
+<li><p>Scale back to minimal CPU and memory for the <a class="reference external" href="http://MMPBSA.py">MMPBSA.py</a> analysis portion.</p></li>
 </ol>
+</section>
 </section>
 </section>
 </section>
@@ -458,23 +454,18 @@ conda<span class="w"> </span>activate<span class="w"> </span>amber_muts
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">HTMS_Amber: High-Throughput Mutational Scanning Pipeline with mmpbsa.py</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-more-details-on-running-simulations-see-the-usage-section-below">For more details on running simulations, see the Usage Section below.</a></li>
-</ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">1. Prerequisites</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#clone-the-repository">2. Clone the Repository</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-and-activate-the-conda-env">3. Create and activate the conda env</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes-on-modeller-installation">Notes on <strong>MODELLER</strong> installation</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resource-optimization">Resource Optimization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">1. Prerequisites</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clone-the-repository">2. Clone the Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-and-activate-the-conda-env">3. Create and activate the conda env</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notes-on-modeller-installation">Notes on <strong>MODELLER</strong> installation</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#resource-optimization">Resource Optimization</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
-
   </nav></div>
 
 </div></div>

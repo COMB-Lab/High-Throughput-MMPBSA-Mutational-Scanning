@@ -7,13 +7,13 @@ For more details on running simulations, see the Usage Section below.
 
 ---
 
-# Installation
+## Installation
 
 ### 1. Prerequisites
 You will need:
 - **Conda** or **Mamba**: If you do not have it, see [Miniforge](https://github.com/conda-forge/miniforge).
 - [**AMBER**](https://ambermd.org/): Required for Alanine Scanning and MMPBSA calculations.
-- [**MODELLER**](https://salilab.org/modeller/): Required for multiple point mutations and specific single point mutations (see [Mutation Details](#-non-alanine-mutations)).
+- [**MODELLER**](https://salilab.org/modeller/): Required for multiple point mutations and specific single point mutations (see [Mutation Details](how_to_run.md#non-alanine-mutations)).
 
 ### 2. Clone the Repository
 Download the project to your local machine using one of the following methods:
