@@ -29,7 +29,7 @@
   <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -41,7 +41,7 @@
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/HTMS_Amber/_non_ala_mut';</script>
-    <link rel="canonical" href="https://fergplace.github.io/HTMS_Amber/_modules/HTMS_Amber/_non_ala_mut.html" />
+    <link rel="canonical" href="https://comb-lab.github.io/High-Throughput-MMPBSA-Mutational-Scanning/getting_started.html/_modules/HTMS_Amber/_non_ala_mut.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -329,22 +329,22 @@
                 <article class="bd-article">
                   
   <h1>Source code for HTMS_Amber._non_ala_mut</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span></span><span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span> <span class="nn">re</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">_ala_mut</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">_defaults</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">_utils</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">modeller</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">modeller.automodel</span><span class="w"> </span><span class="kn">import</span> <span class="n">autosched</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">modeller.optimizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConjugateGradients</span><span class="p">,</span> <span class="n">MolecularDynamics</span>
+<span class="kn">import</span> <span class="nn">_ala_mut</span>
+<span class="kn">import</span> <span class="nn">_defaults</span>
+<span class="kn">import</span> <span class="nn">_utils</span>
+<span class="kn">from</span> <span class="nn">modeller</span> <span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span> <span class="nn">modeller.automodel</span> <span class="kn">import</span> <span class="n">autosched</span>
+<span class="kn">from</span> <span class="nn">modeller.optimizers</span> <span class="kn">import</span> <span class="n">ConjugateGradients</span><span class="p">,</span> <span class="n">MolecularDynamics</span>
 
 <span class="sd">&quot;&quot;&quot; The bullk of the code is taken from the Modeller example script</span>
 <span class="sd">mutate_model.py, which is part of the Modeller distribution.&quot;&quot;&quot;</span>
 
 <div class="viewcode-block" id="optimize">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.optimize">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">optimize</span><span class="p">(</span><span class="n">atmsel</span><span class="p">,</span> <span class="n">sched</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">optimize</span><span class="p">(</span><span class="n">atmsel</span><span class="p">,</span> <span class="n">sched</span><span class="p">):</span>
     <span class="c1">#conjugate gradient</span>
     <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">sched</span><span class="p">:</span>
         <span class="n">step</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">atmsel</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">min_atom_shift</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
@@ -356,7 +356,7 @@
 <span class="c1">#molecular dynamics</span>
 <div class="viewcode-block" id="refine">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.refine">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">refine</span><span class="p">(</span><span class="n">atmsel</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">refine</span><span class="p">(</span><span class="n">atmsel</span><span class="p">):</span>
     <span class="c1"># at T=1000, max_atom_shift for 4fs is cca 0.15 A.</span>
     <span class="n">md</span> <span class="o">=</span> <span class="n">MolecularDynamics</span><span class="p">(</span><span class="n">cap_atom_shift</span><span class="o">=</span><span class="mf">0.39</span><span class="p">,</span> <span class="n">md_time_step</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span>
                            <span class="n">md_return</span><span class="o">=</span><span class="s1">&#39;FINAL&#39;</span><span class="p">)</span>
@@ -373,7 +373,7 @@
 <span class="c1">#use homologs and dihedral library for dihedral angle restraints</span>
 <div class="viewcode-block" id="make_restraints">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.make_restraints">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">make_restraints</span><span class="p">(</span><span class="n">mdl1</span><span class="p">,</span> <span class="n">aln</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">make_restraints</span><span class="p">(</span><span class="n">mdl1</span><span class="p">,</span> <span class="n">aln</span><span class="p">):</span>
    <span class="n">rsr</span> <span class="o">=</span> <span class="n">mdl1</span><span class="o">.</span><span class="n">restraints</span>
    <span class="n">rsr</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
    <span class="n">s</span> <span class="o">=</span> <span class="n">Selection</span><span class="p">(</span><span class="n">mdl1</span><span class="p">)</span>
@@ -388,7 +388,7 @@
 <span class="c1">#first argument</span>
 <div class="viewcode-block" id="_extract_mut_info">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut._extract_mut_info">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">_extract_mut_info</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">_extract_mut_info</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
     <span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">&#39;([A-Za-z])(\d+)([A-Za-z])&#39;</span>
     <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
@@ -402,8 +402,8 @@
 
 <div class="viewcode-block" id="mutate_model">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.mutate_model">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">mutate_model</span><span class="p">:</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">modelname</span><span class="p">,</span> <span class="n">mutation</span> <span class="p">,</span> <span class="n">chain</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">mutate_model</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">modelname</span><span class="p">,</span> <span class="n">mutation</span> <span class="p">,</span> <span class="n">chain</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">modelname</span> <span class="o">=</span> <span class="n">modelname</span> <span class="c1"># #input file name, base pdb</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mutation</span> <span class="o">=</span> <span class="n">mutation</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">chain</span> <span class="o">=</span> <span class="n">chain</span>
@@ -412,7 +412,7 @@
         
 <div class="viewcode-block" id="mutate_model._do_mut">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.mutate_model._do_mut">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_do_mut</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">_do_mut</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">s</span> <span class="o">=</span> <span class="n">Selection</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mdl1</span><span class="o">.</span><span class="n">chains</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">chain</span><span class="p">]</span><span class="o">.</span><span class="n">residues</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">respos</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">s</span><span class="o">.</span><span class="n">mutate</span><span class="p">(</span><span class="n">residue_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">restyp</span><span class="p">)</span></div>
 
@@ -420,7 +420,7 @@
         
 <div class="viewcode-block" id="mutate_model.mutate_pdb">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.mutate_model.mutate_pdb">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">mutate_pdb</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">mutate_pdb</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
        
         <span class="c1"># Set a different value for rand_seed to get a different final model</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="o">=</span> <span class="n">Environ</span><span class="p">(</span><span class="n">rand_seed</span><span class="o">=-</span><span class="mi">49837</span><span class="p">)</span>
@@ -475,8 +475,8 @@
         
 <div class="viewcode-block" id="multi_mutate_model">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.multi_mutate_model">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">multi_mutate_model</span><span class="p">(</span><span class="n">mutate_model</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">modelname</span><span class="p">,</span> <span class="n">mutation</span><span class="p">,</span>  <span class="n">chain</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">multi_mutate_model</span><span class="p">(</span><span class="n">mutate_model</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">modelname</span><span class="p">,</span> <span class="n">mutation</span><span class="p">,</span>  <span class="n">chain</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">modelname</span> <span class="o">=</span> <span class="n">modelname</span> <span class="c1">#input file name, base pdb</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">chain</span> <span class="o">=</span> <span class="n">chain</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mutation</span> <span class="o">=</span> <span class="n">mutation</span> 
@@ -488,7 +488,7 @@
         
 <div class="viewcode-block" id="multi_mutate_model._do_mut">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.multi_mutate_model._do_mut">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_do_mut</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">_do_mut</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">respos</span><span class="p">,</span> <span class="n">restyp</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_tuple_array_inputs</span><span class="p">:</span>
             <span class="n">s</span> <span class="o">=</span> <span class="n">Selection</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mdl1</span><span class="o">.</span><span class="n">chains</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">chain</span><span class="p">]</span><span class="o">.</span><span class="n">residues</span><span class="p">[</span><span class="n">respos</span><span class="p">])</span>
             <span class="n">s</span><span class="o">.</span><span class="n">mutate</span><span class="p">(</span><span class="n">residue_type</span><span class="o">=</span><span class="n">restyp</span><span class="p">)</span></div>
@@ -498,7 +498,7 @@
       
 <div class="viewcode-block" id="general_mutate">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.general_mutate">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">general_mutate</span><span class="p">(</span><span class="n">modelname</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="k">def</span> <span class="nf">general_mutate</span><span class="p">(</span><span class="n">modelname</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                    <span class="n">mutation</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                  <span class="n">chain</span> <span class="o">=</span> <span class="s2">&quot;A&quot;</span> <span class="p">):</span>
     
@@ -515,7 +515,7 @@
 
 <div class="viewcode-block" id="split">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.split">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="n">pdbfh</span><span class="p">,</span> <span class="n">pdbfh_base_name</span><span class="p">)</span> <span class="p">:</span>
+<span class="k">def</span> <span class="nf">split</span><span class="p">(</span><span class="n">pdbfh</span><span class="p">,</span> <span class="n">pdbfh_base_name</span><span class="p">)</span> <span class="p">:</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">pdbfh</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span> <span class="p">:</span>
         <span class="n">pdb_data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
     <span class="c1">#splits</span>
@@ -535,7 +535,7 @@
 
 <div class="viewcode-block" id="tleap_in_gen">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.tleap_in_gen">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">tleap_in_gen</span><span class="p">(</span> <span class="n">pdbfh_base_name</span> <span class="p">):</span> 
+<span class="k">def</span> <span class="nf">tleap_in_gen</span><span class="p">(</span> <span class="n">pdbfh_base_name</span> <span class="p">):</span> 
    
 	<span class="n">tleap_mut_in</span> <span class="o">=</span> <span class="n">tleap_gen</span><span class="p">(</span><span class="n">pdbfh_base_name</span> <span class="p">)</span>
 	<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;tleap_mut.in&quot;</span><span class="p">,</span> <span class="s2">&quot;w+&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">tleap</span> <span class="p">:</span> 
@@ -550,7 +550,7 @@
 
 <div class="viewcode-block" id="tleap_gen">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.tleap_gen">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">tleap_gen</span><span class="p">(</span><span class="n">pdbfh_base_name</span> <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="k">def</span> <span class="nf">tleap_gen</span><span class="p">(</span><span class="n">pdbfh_base_name</span> <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">    pdbfh_base_name     : base name of the pdb file</span>
 <span class="sd">    returns             : tleap file as a list </span>
@@ -578,7 +578,7 @@
 
 <div class="viewcode-block" id="non_ala_file_pop">
 <a class="viewcode-back" href="../../modules.html#HTMS_Amber._non_ala_mut.non_ala_file_pop">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">non_ala_file_pop</span><span class="p">(</span><span class="n">pdbfh</span><span class="p">,</span> <span class="n">amber_source</span> <span class="p">):</span>
+<span class="k">def</span> <span class="nf">non_ala_file_pop</span><span class="p">(</span><span class="n">pdbfh</span><span class="p">,</span> <span class="n">amber_source</span> <span class="p">):</span>
     <span class="n">pdbfh_base_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">pdbfh</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">split</span><span class="p">(</span><span class="n">pdbfh</span><span class="p">,</span> <span class="n">pdbfh_base_name</span><span class="p">)</span>
     <span class="n">tleap_file_name</span> <span class="o">=</span> <span class="n">tleap_in_gen</span><span class="p">(</span><span class="n">pdbfh_base_name</span><span class="p">)</span>
@@ -626,7 +626,7 @@
 
   <p class="copyright">
     
-      © Copyright 2025, Fergus Place.
+      © Copyright 2025, COMB-Lab.
       <br/>
     
   </p>
@@ -641,7 +641,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     <br/>
   </p>
 </div>

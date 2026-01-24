@@ -13,4 +13,4 @@ More comprehensive documentation guides you through the practical aspects of imp
 
 For comprehensive documentation, including detailed setup instructions, usage examples, command-line arguments, and an in-depth overview of the pipeline's capabilities, please visit our dedicated GitHub Pages site:
 
-[**Explore the HTMS-Amber Documentation**](https://fergplace.github.io/HTMS_Amber/)
+[**Explore the HTMS-Amber Documentation**](https://comb-lab.github.io/High-Throughput-MMPBSA-Mutational-Scanning/)
